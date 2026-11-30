@@ -341,6 +341,31 @@ h1,h2,h3,h4,.hero h1,.pj-head h1,.card h3,.sc h3,.ps strong,.career strong,.sec-
 .pj-wrap .more{grid-column:1;grid-row:3;width:100%;max-width:1400px;margin-inline:auto;margin-top:44px}
 .pj-wrap .desc{grid-column:1;grid-row:2;width:100%}
 @media (max-width:980px){html.pv footer{margin-bottom:84px}.pj-wrap{grid-template-columns:minmax(0,1fr)}.pj-wrap .fab{grid-column:auto;grid-row:auto}.pj-wrap .mods,.pj-wrap .desc,.pj-wrap .more{grid-column:1}}
+/* other works */
+.ow{border-top:1px solid var(--line);padding-block:40px 60px}
+.ow-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:20px}
+.ow-hd h2{font-family:var(--f-display);font-size:20px;line-height:1.25;letter-spacing:-.01em;word-break:keep-all;margin:6px 0 0}
+.ow-more{display:inline-flex;align-items:center;gap:6px;flex:none;color:var(--fg);background:var(--surface);border:1px solid var(--line);padding:8px 16px;border-radius:999px;text-decoration:none;font-size:14px;font-weight:300;transition:border-color .4s ease,background-color .3s ease,color .3s ease}
+.ow-more:hover{border-color:var(--fg);background:var(--fg);color:var(--bg)}
+.ow-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ow-grid .card .tx{padding:14px 16px}
+.ow-grid .card h3{font-size:15px;margin:0}
+.ow-grid .card p{font-size:13px}
+.ow-grid .card .pd{margin-top:6px;font-size:12px}
+button.card{width:100%;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;appearance:none;-webkit-appearance:none}
+.wk-head p{margin:0;color:var(--muted);max-width:62ch}
+.wlb{position:fixed;inset:0;z-index:60;background:#0a090e;display:flex;flex-direction:column;color:#f9fafb}
+.wlb-bar{display:flex;align-items:center;gap:8px;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0px));background:#0a090e;border-bottom:1px solid rgba(255,255,255,.1)}
+.wlb-t{flex:1;min-width:0;font-size:14px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wlb-t small{color:#9DA4AE;margin-left:8px}
+.wlb-n{font-size:13px;color:#9DA4AE;font-variant-numeric:tabular-nums;margin-right:4px}
+.wlb-bar button{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;cursor:pointer;display:grid;place-items:center;flex:none;transition:background-color .2s ease}
+.wlb-bar button:hover{background:rgba(255,255,255,.12)}
+.wlb-bar button[disabled]{opacity:.3;cursor:default;background:transparent}
+.wlb-sc{flex:1;overflow:auto;overscroll-behavior:contain;padding:24px 16px 48px;cursor:zoom-out}
+.wlb-sc img{display:block;width:100%;max-width:1000px;height:auto;margin:0 auto;border-radius:6px;cursor:default}
+@media (max-width:980px){.ow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.ow-hd{align-items:flex-start;flex-direction:column}.ow-grid{gap:12px}.ow-grid .card .tx{padding:12px}.wlb-sc{padding:12px 0 40px}.wlb-sc img{border-radius:0}}
 </style>
 
 <header class="bar"><div class="wrap">
@@ -409,7 +434,7 @@ var P = [
   did:["CRM 방문 이력과 연동한 온보딩 · 홈 화면 설계","회원가입 3단계, 예약 취소·변경·예외 화면 UX 설계","팀 최초 디자인시스템 수립 (PSD → Sketch + Zeplin)","팀 최초 Lottie 도입으로 검색 대기 구간 이탈 방지"],
   nums:[["2,255명","누적 가입자 (오픈 6개월)"],["+46%","공비서 B2B 유료회원 성장"]],
   result:"오픈 6개월 만에 목표(다운로드 1,000건, 유료 전환율 20%)를 넘겼습니다. 퇴사 후 4년간 성장해 2025년 정식 출시 후 3개월 만에 MAU 10만을 달성했다는 점도 덱에 기록되어 있습니다."},
- {id:"shinwon", t:"TMON x ShinWon 이커머스 랜딩 디자인", sub:"주간 프로모션 인트로 32회 납품", yr:"2022", cover:"c-sw1", pre:["sw2-01","sw2-02","sw2-03","sw2-04","sw2-05","sw2-06","sw2-07"], from:1, to:0,
+ {id:"shinwon", ow:1, t:"TMON x ShinWon 이커머스 랜딩 디자인", sub:"주간 프로모션 인트로 32회 납품", yr:"2022", cover:"c-sw1", pre:["sw2-01","sw2-02","sw2-03","sw2-04","sw2-05","sw2-06","sw2-07"], from:1, to:0,
   tags:["랜딩페이지","이커머스"], cat:["web","ecom"],
   stats:[["32회","8개월간 납품"],["주 1~2회","브랜드별 인트로"]],
   head:"기획서를 바탕으로 매주 새로 올라가는 프로모션 인트로 디자인",
@@ -429,7 +454,18 @@ var P = [
   result:"토큰에서 Storybook 배포, 프로토타입 검증까지 하나의 파이프라인으로 완주했습니다. 없는 컴포넌트는 ‘있는 척’ 하지 않고 점선과 텍스트로 정직하게 표기해, 시스템이 아직 덮지 못하는 부분을 자동화로 진단·문서화했습니다.",
   link:["https://terra-lux.github.io/HJ-Design-system-Storybook/","Storybook 열기"]},
 ];
-var FILTERS=[["all","All"],["saas","B2B SaaS"],["ecom","E-commerce"],["ai","AI"],["zero","0→1"],["ds","Design System"],["data","Data"],["web","Landing Page"]];
+var FILTERS=[["all","All"],["saas","B2B SaaS"],["ecom","E-commerce"],["ai","AI"],["zero","0→1"],["ds","Design System"],["data","Data"]];
+/* Other Works — 프리랜서·외주 작업 목록
+   새 작업 추가: img/ 폴더에 이미지(webp)를 넣고 아래에 한 줄 추가
+   {id:"영문id", t:"제목", sub:"한 줄 설명", yr:"2022", client:"클라이언트", kind:["landing"], cover:"표지이미지", imgs:["이미지1","이미지2"]}
+   kind: landing(랜딩·상세페이지) · app(앱 UI) · web(웹사이트 구축) · brand(BI·배너)
+   상세 케이스 페이지가 있는 작업은 {case:"P의 id", kind:[...]} 만 적으면 됩니다. */
+var W=[
+ {case:"shinwon", kind:["landing"]}
+];
+var EN_W={};
+var WK=[["landing","랜딩·상세페이지","Landing & detail pages"],["app","앱 UI","App UI"],["web","웹사이트 구축","Websites"],["brand","BI·배너","BI & banners"]];
+var wfilter="all";
 var CAREER=[
  ["2023.11 ~ 2026.06","스마트푸드네트웍스","Creative팀 · 프로덕트 디자인 · 차별화상회, 외식UP, AI오더에이전트, 디자인시스템, Webflow 운영"],
  ["2022.01 ~ 2023.10","프리랜서","앱 UI/UX, 프로모션 배너, 상세페이지, 반응형 홈페이지"],
@@ -450,12 +486,12 @@ function hvCols(){return HV_TILES.map(function(c,k){var h=c.map(function(t){retu
 var lang="ko";try{var _l=localStorage.getItem("lang");if(_l==="en"||_l==="ko")lang=_l}catch(_){}
 var KO_SG=[["데이터로 문제를 찾고 근거로 설득합니다", "디자인 QA 중 반복되는 UI 깨짐을 발견하고 GA4 디바이스·해상도 분포로 원인을 확인한 뒤, 320px 디자인 기준 추가와 개발 브레이크포인트 추가를 근거와 함께 제안했습니다.", "GA4 · 320px 브레이크포인트", "<path d=\"M4 20V10M10 20V4M16 20v-7M22 20H2\"/><circle cx=\"16\" cy=\"8\" r=\"2.5\"/>"], ["기준을 만들고 팀이 같은 기준으로 일하게 합니다", "외식UP HQ에서 디자인시스템 기준과 정보구조를 주도했고, 두 브랜드를 모드로 분리하는 시맨틱 토큰 구조를 설계했습니다. 이를 Figma Variables에서 Storybook까지 직접 이어 만들었습니다.", "Design System · Tokens · Storybook", "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M14 17.5h7M17.5 14v7\"/>"], ["사용자와 이해관계자를 직접 만납니다", "외식UP HQ에서 유관 담당자 워크숍을 주도해 아이디어를 수렴하고, 데모에서 정식 오픈까지 사용자를 직접 만나 유저테스트와 개선을 반복했습니다.", "워크숍 · 유저테스트 · 파일럿 5개사", "<circle cx=\"9\" cy=\"8\" r=\"3.2\"/><path d=\"M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6\"/><path d=\"M16 5.2a3.2 3.2 0 010 5.6M18 14.4c1.8.8 3 2.7 3 5.6\"/>"], ["낯선 도메인도 빠르게 구조화합니다", "그룹웨어, 물류, MarTech, 핀테크, 뷰티 예약, 식자재 B2B, AI 주문까지 도메인이 바뀔 때마다 필요한 내용을 스스로 학습해 짧은 시간 안에 화면 구조를 만들었습니다.", "그룹웨어 → AI 주문 · 13년", "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3zM3 12h18\"/>"], ["일정을 지키고, 변경 가능성은 먼저 알립니다", "Creative·기획·마케팅·개발팀과 동시에 협업하며 일정 지연이나 변경이 생길 것 같으면 미리 공유합니다. 일정 안에 처리한다는 평가는 두 회사의 동료 피드백에서 공통으로 반복됐습니다.", "협업 · 리스크 공유", "<circle cx=\"12\" cy=\"13\" r=\"8\"/><path d=\"M12 8.5V13l3 2M9 2.5h6\"/>"], ["개발 언어로 소통합니다", "HTML/CSS 퍼블리싱 경력을 바탕으로 구현 가능한 구조를 설계하고, Claude Code로 토큰에서 코드, Storybook까지 이어지는 흐름을 만들어 개발팀과의 인수인계 비용을 줄입니다.", "HTML/CSS · Claude Code", "<path d=\"M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16\"/>"]];
 var I18={
-ko:{ah:"복잡한 요구를 사용자 경험으로 구조화합니다.",ap:"프로젝트를 시작할 때 사용자 요구사항, 비즈니스 목표, 운영 정책을 함께 검토해 문제를 정의하고, 리서치·플로우·프로토타입·QA·지표 검증까지 제품 개발 전 과정에 참여합니다.<br>13년 동안 B2B SaaS, 이커머스, 핀테크, 뷰티 플랫폼에서 신규 서비스 구축과 기존 서비스 개선을 모두 맡아 왔습니다. 운영 정책과 예외가 많은 화면을 정리하는 일, 그리고 그 결과를 지표로 확인하는 일에 강합니다.",sg:KO_SG,nm:[["59.2 → 237.5명", "소셜로그인 · 신규가입 일평균"], ["85 → 246곳", "차별화장부 · 누적 설정 고객 (4.8배)"], ["5개사 · 538개", "외식UP HQ · 파일럿 가맹본부 · 연동 매장"], ["31 슬롯 × 2모드", "시맨틱 토큰 · 사내 디자인시스템"]],ps:[["문제 정의", "요구사항, 사업 목표, 운영 정책을 함께 검토해 풀어야 할 문제를 한 문장으로 정리합니다."], ["구조화", "정보구조와 플로우, 프로토타입으로 복잡한 조건을 사용자가 따라갈 수 있는 순서로 바꿉니다."], ["검증", "GA4, MS Clarity, Hotjar와 유저테스트로 결과를 숫자와 행동으로 확인합니다."], ["시스템화", "반복되는 결정은 토큰과 컴포넌트로 남겨 다음 작업의 기준이 되게 합니다."]],lk:"정책과 예외가 많은 제품에서, 문제 정의부터 지표 검증까지 판단을 가지고 끌고 가는 프로덕트 디자이너 역할을 찾고 있습니다.",ch:"함께 일하고 싶다면.",deck:"Figma 포트폴리오 덱",cp:"복사",cpd:"복사됨",fa:"프로젝트 필터",pa:"프로젝트",cover:"커버",back:"← 모든 프로젝트",ft:"프로젝트 도구",fi:"프로젝트 정보",fl:"링크 복사",ftop:"맨 위로",info:"정보",link:"링크",prob:"문제",did:"내가 한 일",res:"결과",per:"기간",rol:"역할",plat:"플랫폼",tool:"도구",navl:"메뉴",theme:"테마 전환",lang:"언어"},
+ko:{ah:"복잡한 요구를 사용자 경험으로 구조화합니다.",ap:"프로젝트를 시작할 때 사용자 요구사항, 비즈니스 목표, 운영 정책을 함께 검토해 문제를 정의하고, 리서치·플로우·프로토타입·QA·지표 검증까지 제품 개발 전 과정에 참여합니다.<br>13년 동안 B2B SaaS, 이커머스, 핀테크, 뷰티 플랫폼에서 신규 서비스 구축과 기존 서비스 개선을 모두 맡아 왔습니다. 운영 정책과 예외가 많은 화면을 정리하는 일, 그리고 그 결과를 지표로 확인하는 일에 강합니다.",sg:KO_SG,nm:[["59.2 → 237.5명", "소셜로그인 · 신규가입 일평균"], ["85 → 246곳", "차별화장부 · 누적 설정 고객 (4.8배)"], ["5개사 · 538개", "외식UP HQ · 파일럿 가맹본부 · 연동 매장"], ["31 슬롯 × 2모드", "시맨틱 토큰 · 사내 디자인시스템"]],ps:[["문제 정의", "요구사항, 사업 목표, 운영 정책을 함께 검토해 풀어야 할 문제를 한 문장으로 정리합니다."], ["구조화", "정보구조와 플로우, 프로토타입으로 복잡한 조건을 사용자가 따라갈 수 있는 순서로 바꿉니다."], ["검증", "GA4, MS Clarity, Hotjar와 유저테스트로 결과를 숫자와 행동으로 확인합니다."], ["시스템화", "반복되는 결정은 토큰과 컴포넌트로 남겨 다음 작업의 기준이 되게 합니다."]],lk:"정책과 예외가 많은 제품에서, 문제 정의부터 지표 검증까지 판단을 가지고 끌고 가는 프로덕트 디자이너 역할을 찾고 있습니다.",ch:"함께 일하고 싶다면.",deck:"Figma 포트폴리오 덱",cp:"복사",cpd:"복사됨",fa:"프로젝트 필터",pa:"프로젝트",cover:"커버",back:"← 모든 프로젝트",ft:"프로젝트 도구",fi:"프로젝트 정보",fl:"링크 복사",ftop:"맨 위로",info:"정보",link:"링크",prob:"문제",did:"내가 한 일",res:"결과",per:"기간",rol:"역할",plat:"플랫폼",tool:"도구",navl:"메뉴",theme:"테마 전환",lang:"언어",owl:"Other Works",owh:"프리랜서·외주 작업",owd:"프로덕트 케이스 외에 프리랜서·외주로 진행한 랜딩, 상세페이지, 웹사이트 작업을 모았습니다.",owm:"More works",owb:"← Other Works",owa:"작업 필터",owc:"작업 목록",lbx:"닫기",lbp:"이전 이미지",lbn:"다음 이미지"},
 en:{ah:"I structure complex requirements into user experiences.",ap:"At the start of a project I review user needs, business goals and operating policy together to define the problem, then take part in the whole development cycle, from research, flows and prototypes to QA and metric validation.<br>Over 13 years I have handled both new-service builds and improvements across B2B SaaS, e-commerce, fintech and beauty platforms. I\u2019m strong at untangling screens full of operating policy and exceptions, and at confirming the result with metrics.",
 sg:[["I find problems in data and persuade with evidence","While doing design QA I noticed UI breakage that kept recurring, confirmed the cause with GA4 device and resolution distribution, and proposed adding a 320px design standard and a development breakpoint, backed by that evidence.","GA4 \u00b7 320px breakpoint"],["I set standards and help the team work by them","On Oesik UP HQ I led the design-system standards and information architecture, and designed a semantic token structure that separates two brands into modes. I then built the chain from Figma Variables through to Storybook myself.","Design System \u00b7 Tokens \u00b7 Storybook"],["I meet users and stakeholders directly","On Oesik UP HQ I led workshops with the relevant owners to gather ideas, then met users directly from demo to official launch, repeating user tests and improvements.","Workshops \u00b7 User tests \u00b7 5 pilot companies"],["I structure unfamiliar domains quickly","From groupware, logistics, MarTech and fintech to beauty booking, B2B ingredients and AI ordering, each time the domain changed I taught myself what was needed and built the screen structure in a short time.","Groupware \u2192 AI ordering \u00b7 13 yrs"],["I keep to schedules and flag possible changes early","Working with creative, planning, marketing and engineering teams at the same time, I share any likely delay or change in advance. Colleague feedback at two companies repeatedly noted that I deliver on schedule.","Collaboration \u00b7 Risk sharing"],["I communicate in developers\u2019 language","Building on my HTML/CSS publishing background, I design structures that can be implemented, and with Claude Code I built a flow from tokens to code to Storybook, lowering handoff cost with the development team.","HTML/CSS \u00b7 Claude Code"]].map(function(a,i){return [a[0],a[1],a[2],KO_SG[i][3]]}),
 nm:[["59.2 \u2192 237.5","Social login \u00b7 avg. daily sign-ups"],["85 \u2192 246","Chabyeol Hwajangbu \u00b7 cumulative setups (4.8x)"],["5 \u00b7 538","Oesik UP HQ \u00b7 pilot HQs \u00b7 connected stores"],["31 slots \u00d7 2 modes","Semantic tokens \u00b7 in-house design system"]],
 ps:[["Define the problem","I review requirements, business goals and operating policy together and reduce the problem to be solved to one sentence."],["Structure","With information architecture, flows and prototypes, I turn complex conditions into an order users can follow."],["Validate","I confirm results as numbers and behavior with GA4, MS Clarity, Hotjar and user tests."],["Systematize","Decisions that repeat are left behind as tokens and components, so they become the standard for the next job."]],
-lk:"I\u2019m looking for a product designer role, in products full of policies and exceptions, where I carry a project from problem definition to metric validation with my own judgment.",ch:"Let\u2019s work together.",deck:"Figma portfolio deck",cp:"Copy",cpd:"Copied",fa:"Project filter",pa:"Projects",cover:"cover",back:"\u2190 All projects",ft:"Project tools",fi:"Project info",fl:"Copy link",ftop:"Back to top",info:"Info",link:"Link",prob:"Problem",did:"What I did",res:"Result",per:"Period",rol:"Role",plat:"Platform",tool:"Tools",navl:"Menu",theme:"Toggle theme",lang:"Language"}
+lk:"I\u2019m looking for a product designer role, in products full of policies and exceptions, where I carry a project from problem definition to metric validation with my own judgment.",ch:"Let\u2019s work together.",deck:"Figma portfolio deck",cp:"Copy",cpd:"Copied",fa:"Project filter",pa:"Projects",cover:"cover",back:"\u2190 All projects",ft:"Project tools",fi:"Project info",fl:"Copy link",ftop:"Back to top",info:"Info",link:"Link",prob:"Problem",did:"What I did",res:"Result",per:"Period",rol:"Role",plat:"Platform",tool:"Tools",navl:"Menu",theme:"Toggle theme",lang:"Language",owl:"Other Works",owh:"Freelance & client work",owd:"Landing pages, product detail pages and websites made as freelance and client work, outside the product case studies.",owm:"More works",owb:"\u2190 Other Works",owa:"Work filter",owc:"Works",lbx:"Close",lbp:"Previous image",lbn:"Next image"}
 };
 function T(){return I18[lang]}
 var EN_P={
@@ -493,15 +529,78 @@ function card(p){
 }
 function pkey(p){if(p.last)return"0000.00";if(p.ord)return p.ord;var m=String(p.period).match(/\d{4}\.\d{2}/g);return m?m[m.length-1]:"0000.00"}
 function grid(){
-  var list=P.slice().sort(function(a,b){return pkey(b)<pkey(a)?-1:pkey(b)>pkey(a)?1:0}).filter(function(p){return filter==="all"||p.cat.indexOf(filter)>-1});
+  var list=P.slice().sort(function(a,b){return pkey(b)<pkey(a)?-1:pkey(b)>pkey(a)?1:0}).filter(function(p){return !p.ow&&(filter==="all"||p.cat.indexOf(filter)>-1)});
   return list.map(card).join("");
 }
+function wItem(w){
+  if(w.case){var p=loc(P.filter(function(x){return x.id===w.case})[0]);return {id:p.id,href:"#"+p.id,t:p.t,sub:p.sub,yr:p.yr,cover:p.cover,kind:w.kind||[]}}
+  var o={},k,e=lang==="en"&&EN_W[w.id]||{};for(k in w)o[k]=w[k];for(k in e)o[k]=e[k];return o;
+}
+function wkName(k){var r=WK.filter(function(x){return x[0]===k})[0];return r?(lang==="en"?r[2]:r[1]):k}
+function wcard(w){
+  w=wItem(w);var X=T(),kd=w.kind.length?esc(wkName(w.kind[0]))+' · ':'';
+  var inner='<div class="cv">'+media(w.cover,esc(w.t)+' '+X.cover,1)+'</div><div class="tx"><h3>'+esc(w.t)+'</h3><p>'+esc(w.sub)+'</p><span class="pd">'+kd+'<time>'+esc(w.yr)+'</time></span></div>';
+  return w.href?'<a class="card" href="'+w.href+'">'+inner+'</a>':'<button class="card" type="button" data-lb="'+esc(w.id)+'" aria-haspopup="dialog">'+inner+'</button>';
+}
+function wKinds(){var seen={};W.forEach(function(w){(w.kind||[]).forEach(function(k){seen[k]=1})});return WK.filter(function(x){return seen[x[0]]})}
+function wgrid(){return W.filter(function(w){return wfilter==="all"||(w.kind||[]).indexOf(wfilter)>-1}).map(wcard).join("")}
+function owSection(){
+  if(!W.length)return "";var X=T();
+  return '<section class="ow" id="ow" aria-labelledby="owh"><div class="ow-hd"><div><h3 class="sec-lb">'+X.owl+'</h3><h2 id="owh">'+X.owh+'</h2></div><a class="ow-more" href="#works">'+X.owm+' <span aria-hidden="true">→</span></a></div><div class="ow-grid">'+W.slice(0,4).map(wcard).join("")+'</div></section>';
+}
+function works(){
+  var X=T(),ks=wKinds();
+  if(wfilter!=="all"&&!ks.some(function(k){return k[0]===wfilter}))wfilter="all";
+  app.innerHTML=
+  '<a class="back" href="#top">'+X.back+'</a>'+
+  '<header class="pj-head wk-head"><h1>'+X.owl+'</h1><p>'+X.owd+'</p></header>'+
+  (ks.length>1?'<div class="tools" role="group" aria-label="'+X.owa+'">'+[["all","All","All"]].concat(ks).map(function(k){var l=k[0]==="all"?"All":(lang==="en"?k[2]:k[1]);return '<button class="f" type="button" data-wf="'+k[0]+'" data-l="'+esc(l)+'" aria-pressed="'+(k[0]===wfilter)+'">'+esc(l)+'</button>'}).join("")+'</div>':'')+
+  '<section class="grid" id="wgrid" aria-label="'+X.owc+'">'+wgrid()+'</section>';
+}
+var LB=null;
+function lbImgs(w){return (w.imgs&&w.imgs.length?w.imgs:[w.cover])}
+function lbPaint(){
+  var X=T(),w=LB.w,ims=lbImgs(w),n=ims[LB.i],el=LB.el;
+  if(lang==="en"&&ENIMG[n])n=ENIMG[n];
+  el.querySelector(".wlb-n").textContent=(LB.i+1)+" / "+ims.length;
+  el.querySelector('[data-lbx="prev"]').disabled=LB.i===0;
+  el.querySelector('[data-lbx="next"]').disabled=LB.i===ims.length-1;
+  var sc=el.querySelector(".wlb-sc");sc.innerHTML='<img src="'+img(n)+'" alt="'+esc(w.t)+' '+(LB.i+1)+'/'+ims.length+'">';sc.scrollTop=0;
+}
+function lbOpen(id){
+  var w=W.filter(function(x){return x.id===id})[0];if(!w)return;w=wItem(w);var X=T();
+  var el=document.createElement("div");el.className="wlb";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label",w.t);
+  var ar='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="';
+  el.innerHTML='<div class="wlb-bar"><span class="wlb-t">'+esc(w.t)+(w.client||w.yr?'<small>'+esc([w.client,w.yr].filter(Boolean).join(" · "))+'</small>':'')+'</span><span class="wlb-n"></span>'+
+    '<button type="button" data-lbx="prev" aria-label="'+X.lbp+'">'+ar+'M15 5l-7 7 7 7"/></svg></button>'+
+    '<button type="button" data-lbx="next" aria-label="'+X.lbn+'">'+ar+'M9 5l7 7-7 7"/></svg></button>'+
+    '<button type="button" data-lbx="close" aria-label="'+X.lbx+'">'+ar+'M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wlb-sc"></div>';
+  document.body.appendChild(el);
+  LB={w:w,i:0,el:el,ret:document.activeElement};
+  document.documentElement.style.overflow="hidden";
+  lbPaint();el.querySelector('[data-lbx="close"]').focus();
+}
+function lbClose(){if(!LB)return;var r=LB.ret;LB.el.remove();LB=null;document.documentElement.style.overflow="";if(r&&r.focus)r.focus()}
+function lbGo(d){if(!LB)return;var j=LB.i+d,m=lbImgs(LB.w).length;if(j<0||j>=m)return;LB.i=j;lbPaint()}
+document.addEventListener("click",function(e){
+  if(!LB){var b=e.target.closest&&e.target.closest("[data-lb]");if(b){lbOpen(b.getAttribute("data-lb"))}return}
+  var x=e.target.closest("[data-lbx]");
+  if(x){var a=x.getAttribute("data-lbx");if(a==="close")lbClose();else lbGo(a==="next"?1:-1);return}
+  if(e.target.classList&&e.target.classList.contains("wlb-sc"))lbClose();
+});
+document.addEventListener("keydown",function(e){
+  if(!LB)return;
+  if(e.key==="Escape"){e.preventDefault();lbClose()}
+  else if(e.key==="ArrowRight")lbGo(1);else if(e.key==="ArrowLeft")lbGo(-1);
+  else if(e.key==="Tab"){var f=[].slice.call(LB.el.querySelectorAll("button:not([disabled])"));if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}
+});
+window.addEventListener("hashchange",function(){if(LB)lbClose()});
 function home(){
   var X=T();
   app.innerHTML=
   '<section class="hero"><div class="hl"><span class="eyebrow"><i></i>Senior Product Designer · 13 years</span><h1>Product designer<br>for <em>complex</em> flows.</h1><div class="meta"><span class="tag">0→1 Product Building</span><span class="tag">Data-driven Conversion</span><span class="tag">Conversational AI UX</span><span class="tag">Design Systems</span></div></div><div class="hv" aria-hidden="true">'+hvCols()+'</div></section>'+
   '<div class="tools" role="group" aria-label="'+X.fa+'">'+FILTERS.map(function(f){return '<button class="f" type="button" data-f="'+f[0]+'" data-l="'+f[1]+'" aria-pressed="'+(f[0]===filter)+'">'+f[1]+'</button>'}).join("")+'</div>'+
-  '<section class="grid" id="grid" aria-label="'+X.pa+'">'+grid()+'</section>'+
+  '<section class="grid" id="grid" aria-label="'+X.pa+'">'+grid()+'</section>'+owSection()+
   '<section class="about" id="about">'+'<div><h3 class="sec-lb">About</h3><h2>'+X.ah+'</h2><p>'+X.ap+'</p></div>'+
   '<div><h3 class="sec-lb">Strengths</h3><div class="sg">'+X.sg.map(function(x){return '<article class="sc"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'+x[3]+'</svg></span><h3>'+esc(x[0])+'</h3><p>'+esc(x[1])+'</p><span class="ev">'+esc(x[2])+'</span></article>'}).join("")+'</div></div>'+
   '<div><h3 class="sec-lb">Impact</h3><div class="nm">'+X.nm.map(function(x){return '<div><b>'+esc(x[0])+'</b><span>'+esc(x[1])+'</span></div>'}).join("")+'</div></div>'+
@@ -518,9 +617,9 @@ function pcase(p){
   var imgs=[];for(var i=p.from;i<=p.to;i++)imgs.push(i);
   if(p.pre)imgs=p.pre.concat(imgs);
   if(p.extra)imgs=imgs.concat(p.extra);
-  var others=P.filter(function(x){return x.id!==p.id}).slice(0,3);
+  var others=P.filter(function(x){return x.id!==p.id&&!x.ow}).slice(0,3);
   app.innerHTML=
-  '<a class="back" href="#top">'+X.back+'</a>'+
+  '<a class="back" href="'+(p.ow?'#works':'#top')+'">'+(p.ow?X.owb:X.back)+'</a>'+
   '<article class="pj"><header class="pj-head"><h1>'+esc(p.t)+'</h1><div class="owner"><span class="av">HC</span><div><b>Hyeonju Choe</b><small>Product Designer · '+p.yr+' · '+p.tags.join(" · ")+'</small></div></div></header>'+
   '<div class="pj-wrap"><div class="pj-body"><div class="mods">'+imgs.map(function(n,i){return media(n,esc(p.t)+' '+(i+1)+'/'+imgs.length,i>1)}).join("")+'</div>'+
   '<div class="fab" aria-label="'+X.ft+'"><a class="av" href="#contact" data-nav="contact" title="Contact" aria-label="Contact">HC</a><button type="button" data-act="info" title="'+X.fi+'" aria-label="'+X.fi+'">'+FI.info+'</button><button type="button" data-act="link" title="'+X.fl+'" aria-label="'+X.fl+'">'+FI.link+'</button><button type="button" data-act="top" title="'+X.ftop+'" aria-label="'+X.ftop+'">'+FI.top+'</button></div></div>'+
@@ -538,6 +637,7 @@ function route0(){
   var p=P.filter(function(x){return x.id===h})[0];
   document.documentElement.classList.toggle("pv",!!p);
   if(p){pcase(p);window.scrollTo(0,0);mark("work");document.title=p.t+" | Hyeonju Choe";return}
+  if(h==="works"){works();window.scrollTo(0,0);mark("work");document.title="Other Works | Hyeonju Choe";return}
   document.title="Hyeonju Choe Portfolio";
   var wasHome=!!document.getElementById("grid");
   if(!wasHome){home();var hr=document.querySelector(".hero");if(hr)hr.classList.add("ent")}mark(h==="about"||h==="contact"?h:"work");
@@ -555,7 +655,7 @@ function fade(fn){
     app.style.transition="opacity .45s ease,transform .45s cubic-bezier(.2,.7,.2,1)";app.style.opacity="1";app.style.transform="none";
     cT=setTimeout(function(){app.style.transition="";app.style.opacity="";app.style.transform=""},520)},200)
 }
-function viewKey(){var h=(location.hash||"").replace("#","");return P.some(function(x){return x.id===h})?h:"home"}
+function viewKey(){var h=(location.hash||"").replace("#","");return h==="works"||P.some(function(x){return x.id===h})?h:"home"}
 function route(){
   var k=viewKey(),run=function(){route0();reveal();counters()};
   if(curView!==null&&k!==curView)fade(run);else run();
@@ -585,6 +685,8 @@ function mark(k){document.querySelectorAll("[data-nav]").forEach(function(a){a.s
 window.addEventListener("hashchange",route);
 document.addEventListener("click",function(e){
   var f=e.target.closest("[data-f]");
+  var wf=e.target.closest("[data-wf]");
+  if(wf){wfilter=wf.getAttribute("data-wf");document.getElementById("wgrid").innerHTML=wgrid();document.querySelectorAll("[data-wf]").forEach(function(b){b.setAttribute("aria-pressed",b===wf)});return}
   if(f){filter=f.getAttribute("data-f");document.getElementById("grid").innerHTML=grid();document.querySelectorAll("[data-f]").forEach(function(b){b.setAttribute("aria-pressed",b===f)});return}
   var c=e.target.closest("[data-copy]");
   if(c){var v=c.getAttribute("data-copy");var done=function(){c.textContent=T().cpd;setTimeout(function(){c.textContent=T().cp},1400)};
