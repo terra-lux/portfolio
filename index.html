@@ -202,6 +202,13 @@ button{font:inherit;color:inherit}
 .cpage h1{font-family:var(--f-display);font-size:clamp(34px,6vw,56px);line-height:1.15;letter-spacing:-.035em;margin:0;word-break:keep-all}
 .cpage .cl{margin:0;max-width:34em;font-size:clamp(16px,2vw,18px);line-height:1.7;color:var(--body);word-break:keep-all}
 .cpage .cq{margin-top:28px;text-transform:none;font-weight:500;letter-spacing:-.01em;font-size:clamp(16px,2vw,18px);line-height:1.5;color:var(--body);word-break:keep-all}
+.cbg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.cbg i{position:absolute;aspect-ratio:1;border-radius:50%;filter:blur(30px);will-change:transform;background:linear-gradient(90deg,#ff3f5f,#e53fff);-webkit-mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.35) 55%,transparent);mask-image:radial-gradient(closest-side,#000,rgba(0,0,0,.35) 55%,transparent)}
+.cbg i:first-child{width:max(62vw,440px);right:-14vw;top:-28%;opacity:.16;animation:hgA 9s ease-in-out infinite alternate}
+.cbg i:last-child{width:max(48vw,380px);left:-12vw;bottom:-34%;opacity:.13;animation:hgB 12s ease-in-out infinite alternate}
+:root[data-theme="dark"] .cbg i:first-child{opacity:.2}
+:root[data-theme="dark"] .cbg i:last-child{opacity:.16}
+@media (prefers-reduced-motion:reduce){.cbg i{animation:none}}
 .ctypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .ctype{display:flex;flex-direction:column;gap:20px;justify-content:space-between;min-width:0;padding:28px;border:1px solid var(--thumb-line);border-radius:12px;background:var(--surface);color:var(--fg);text-decoration:none;transition:border-color .45s ease,transform .3s ease}
 .ctype:hover{border-color:color-mix(in srgb,var(--accent) 40%,var(--thumb-line))}
@@ -643,7 +650,7 @@ var MAIL_TO="y2guswn2@naver.com";
 function contactPage(){
   var X=T();
   app.innerHTML=
-  '<section class="cpage" id="cpage"><h3 class="sec-lb">'+X.ck+'</h3><h1>'+X.ch+'</h1><p class="cl">'+X.lk+'</p>'+
+  '<div class="cbg" aria-hidden="true"><i></i><i></i></div><section class="cpage" id="cpage"><h3 class="sec-lb">'+X.ck+'</h3><h1>'+X.ch+'</h1><p class="cl">'+X.lk+'</p>'+
   '<h3 class="sec-lb cq">'+X.cq+'</h3>'+
   '<div class="ctypes">'+X.cty.map(function(t){
     var href="mailto:"+MAIL_TO+"?subject="+encodeURIComponent(t[3])+"&body="+encodeURIComponent(t[4]+"\n\n");
