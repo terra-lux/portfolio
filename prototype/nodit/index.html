@@ -2,7 +2,7 @@
 <title>노딧 온보딩 프로토타입</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
 
 <style>
 /* ============================================================
@@ -131,10 +131,10 @@ button{font:inherit; color:inherit; cursor:pointer;}
   border:1px solid #00E082; border-radius:var(--r-md); margin:16px 0 24px;
 }
 .ws-left{display:flex; align-items:center; gap:8px; min-width:0;}
-.ws-av{width:30px; height:30px; flex:0 0 30px; border-radius:50%; background:var(--green); display:grid; place-items:center; color:#08301E;}
+.ws-av{width:30px; height:30px; flex:0 0 30px; display:block;}
 .ws-card .t{display:block; font-size:10px; line-height:12.5px; font-weight:400; color:#A5A5A5;}
 .ws-card .n{display:block; font-size:12px; line-height:14.64px; font-weight:700; color:#fff;}
-.ws-card .ch{flex:0 0 8px; color:#fff; font-size:11px; line-height:1;}
+.ws-card .ch{flex:0 0 8px; display:block;}
 
 .lnb-group{font-size:10px; font-weight:900; line-height:12px; letter-spacing:.02em; color:#fff; padding:0 12px; margin:20px 0 8px; display:flex; align-items:center; justify-content:space-between;}
 .ws-card + .lnb-group{margin-top:0;}
@@ -145,10 +145,13 @@ button{font:inherit; color:inherit; cursor:pointer;}
 }
 .lnb-item:hover{background:#2E2E2E; color:#fff;}
 .lnb-item.on{background:var(--green); color:#212121; font-weight:700;}
-.lnb-item .ext{margin-left:auto; opacity:.55; font-size:11px;}
+.lnb-item .ext{display:block; flex:0 0 12px; margin-left:-6px;}
 .lnb-item .pill{margin-left:auto; background:var(--green); color:#212121; font-size:10px; line-height:12.5px; font-weight:700; padding:4px 6px; border-radius:9999px;}
 .lnb-item.on .pill{background:#08301E; color:var(--green);}
-.lnb-item .ic{flex:0 0 14px; width:14px; height:14px; opacity:1;}
+.lnb-item .ic{position:relative; flex:0 0 14px; width:14px; height:14px;}
+.lnb-item .ic img{position:absolute; left:0; top:0; width:14px; height:14px; display:block;}
+.lnb-item .ic.dot img{top:-2px; width:22px; height:16px;}
+.lnb-group img{display:block;}
 
 /* ============================================================
    CONTENT
@@ -158,15 +161,19 @@ button{font:inherit; color:inherit; cursor:pointer;}
   display:flex; align-items:center; gap:14px; padding:0 26px; height:48px;
   background:var(--surface); border-bottom:1px solid var(--line); flex:0 0 48px;
 }
-.gnb .goto{display:flex; align-items:center; gap:6px; font-size:13.5px; font-weight:600;}
-.gnb .right{margin-left:auto; display:flex; align-items:center; gap:14px;}
-.gnb-promo{font-size:12.5px; font-weight:600;}
+.gnb .goto{display:flex; align-items:center; gap:8px; font-size:14px; line-height:18.76px; font-weight:700;}
+.gnb .right{margin-left:auto; display:flex; align-items:center; gap:0;}
+.gnb-promo{font-size:12px; line-height:15px; font-weight:700; margin-right:8px;}
 .pill-outline{
-  border:1.5px solid var(--blue); color:var(--blue); background:transparent; text-decoration:none;
-  border-radius:999px; padding:5px 14px; font-size:11.5px; font-weight:700; letter-spacing:.02em;
+  border:2px solid var(--blue); color:var(--blue); background:transparent; text-decoration:none; display:inline-block;
+  border-radius:999px; padding:6px 15px; font-size:12px; line-height:15px; font-weight:700; letter-spacing:0;
 }
-.gnb .icn{color:var(--ink2); display:grid; place-items:center;}
-.gnb .me{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:600;}
+.gnb .icn{color:var(--ink2); display:grid; place-items:center; width:42px; height:36px; border-radius:8px;}
+.gnb .anno-host + .icn{margin-left:4px;}
+.gnb .icn + .icn{margin-left:2px;}
+.gnb .me{display:flex; align-items:center; gap:6px; margin-left:22px; padding:6px 10px 6px 8px; border:0; border-radius:999px; background:#F8F8F8; font-size:12px; line-height:14.64px; font-weight:400; color:#000;}
+.gnb .me .me-n{margin-left:2px;}
+.gnb .icn img, .gnb .me img, .gnb .goto img{display:block;}
 
 .scroll{flex:1; overflow-y:auto; padding:20px 30px 60px; scroll-behavior:smooth;}
 .scroll::-webkit-scrollbar{width:10px;}
@@ -867,11 +874,219 @@ body.modal-open .modal-back{display:flex;}
   .seg button{padding:8px 8px;}
   .tbl td::before{min-width:92px;}
 }
+/* ============================================================
+   BEFORE — 과제 당시(2026.08) 기존 Overview 재현 (Figma 원본 '기존화면' 기준)
+   ============================================================ */
+.seg-view{margin-right:auto;}
+.seg-view button{display:inline-flex; align-items:center; gap:7px;}
+.seg-view .en{font-family:var(--mono); font-size:10px; font-weight:500; letter-spacing:.06em; opacity:.75;}
+.rail-note{font-size:11.5px; color:var(--shell-dim); margin-right:auto; display:none;}
+body.view-before .rail-note{display:block;}
+body.view-before #sc-seg{display:none;}
+.seg-view + .rail-note{margin-left:-2px;}
+body.view-before .seg-view{margin-right:0;}
+.console[data-view="before"] #sheet-after{display:none;}
+.console[data-view="after"] #sheet-before{display:none;}
+
+.bf-panel{background:#F7F7F7; border-radius:12px; padding:24px;}
+/* Figma 65:10 HeroCarousel — pt16 · 배너 175 · 간격 29 · 불릿 40×8 · pb6 */
+.bf-hero-wrap{display:flex; flex-direction:column; align-items:center; gap:29px; padding:16px 0 6px;}
+.bf-hero{
+  position:relative; width:100%; height:175px; border-radius:8px; overflow:hidden; color:#fff; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; padding:28px 40px 28px 28px;
+  background:#212121 url(img/before/hero-bg.webp) center / auto 100% no-repeat;
+}
+.bf-hero h3{margin:0; font-size:30px; line-height:40.2px; font-weight:700;}
+.bf-hero p{margin:0; font-size:14px; line-height:18.76px; color:#E9E9E9;}
+.bf-hero .cta-row{padding-top:20px; display:flex; justify-content:center;}
+.bf-hero .cta{display:inline-flex; align-items:center; gap:6px; background:#fff; color:#212121; border:0; border-radius:8px; padding:13px 24px 14px; font-size:12px; line-height:14.64px; font-weight:700;}
+.bf-hero .cta img, .bf-hero .bf-x img{display:block;}
+.bf-hero .bf-x{position:absolute; right:35px; top:19px; margin:0; padding:0; background:none; border:0; line-height:0;}
+.bf-dots{display:flex; justify-content:center; gap:8px;}
+.bf-dots i{width:8px; height:8px; border-radius:50%; background:#D1D1D1; display:block;}
+.bf-dots i.on{background:#212121;}
+
+.bf-label-row{display:flex; align-items:center; justify-content:space-between; gap:12px;}
+.bf-label{display:flex; align-items:center; gap:8px; font-size:14px; font-weight:700; line-height:19px; color:var(--ink);}
+.bf-cnt{font-size:10px; font-weight:700; letter-spacing:.02em; padding:4px 8px; border-radius:999px; line-height:10px;}
+.bf-cnt.g{background:#E5FAF1; color:#1E6B52;}
+.bf-cnt.b{background:#EDEEFF; color:#2B2F55;}
+.bf-ded{position:relative; display:flex; align-items:center; gap:14px; height:74px; padding:0 16px; border-radius:8px; overflow:hidden; color:#fff; background:#0A1650;}
+.bf-ded .ic{width:38px; height:30px; flex:0 0 38px; display:grid; place-items:center; border-radius:6px; background:rgba(255,255,255,.08);}
+.bf-ded .t{font-size:15px; font-weight:700; line-height:1.3;}
+.bf-ded .d{font-size:13px; line-height:1.4; color:#C9D1F0;}
+.bf-ded .stripes{position:absolute; right:0; top:0; height:100%; width:46%; pointer-events:none;}
+.bf-ded .bf-contact{margin-left:auto; position:relative; z-index:1; background:#fff; color:#111; border:0; border-radius:6px; padding:9px 12px; font-size:12px; font-weight:700; display:inline-flex; align-items:center; gap:7px;}
+.bf-tbl{padding:0 24px 24px;}
+.bf-th, .bf-tr{display:grid; grid-template-columns:1.15fr 1fr 1fr 1fr; align-items:center; text-align:center;}
+.bf-th{height:52px; font-size:13px; font-weight:600; color:var(--ink); padding:0 12px;}
+.bf-th span:first-child, .bf-tr .nm{text-align:left; padding-left:24px;}
+.bf-tr{height:58px; background:#fff; border:1px solid var(--line); border-radius:8px; font-size:15px; padding:0 12px; cursor:pointer; transition:background .15s, box-shadow .15s;}
+.bf-tr .nm{font-size:14px; font-weight:700; border-right:1px solid var(--line); height:24px; display:flex; align-items:center;}
+.bf-tr .u{text-decoration:underline; text-underline-offset:3px;}
+.bf-tr:hover{background:#FAFAFA; box-shadow:0 2px 10px rgba(0,0,0,.06);}
+.bf-tabs{display:flex; gap:32px; padding:24px 24px 0;}
+.bf-tab{background:none; border:0; padding:0 0 10px; font-size:20px; font-weight:700; color:var(--ink4); display:flex; align-items:center; gap:8px; position:relative; letter-spacing:-.01em;}
+.bf-tab[aria-selected="true"]{color:var(--ink);}
+.bf-tab[aria-selected="true"]::after{content:""; position:absolute; left:0; right:0; bottom:0; height:3px; border-radius:2px; background:var(--ink);}
+.bf-body{padding:28px 24px 0;}
+.bf-head{display:flex; align-items:center; gap:6px; min-height:24px; margin-bottom:10px; font-size:14px; font-weight:700;}
+.bf-head .r{margin-left:auto; display:flex; align-items:center; gap:10px; font-size:12px; font-weight:400; color:var(--ink4);}
+.bf-i{width:15px; height:15px; border-radius:50%; border:1.4px solid var(--ink); font-size:9.5px; font-weight:700; display:inline-grid; place-items:center; line-height:1;}
+.bf-card{background:#fff; border-radius:8px; padding:20px;}
+.bf-card .legend{margin-bottom:0;}
+.bf-card .track{margin-top:20px;}
+/* Figma 기존화면 67:16 — 22px 두께의 각진 막대(2px 라운드), 채움 최소 5px, 축 위 여백 12px, 카드 높이 131 */
+#sheet-before .bf-head:has(+ .bf-card .track){margin-bottom:8px; min-height:26px;}
+#sheet-before .bf-card:has(.track){min-height:131px; padding:16px 20px; display:flex; flex-direction:column; justify-content:center;}
+#sheet-before .bf-card .legend i[style*="EDEEFF"]{background:rgba(77,94,255,.1) !important;}
+#sheet-before .bf-card .track{height:22px; border-radius:2px; background:rgba(77,94,255,.1);}
+#sheet-before .bf-card .track i{border-radius:2px 0 0 2px; min-width:5px;}
+#sheet-before .bf-card .axis{margin-top:12px;}
+.bf-period{display:flex; align-items:center; gap:10px; flex-wrap:wrap;}
+.bf-period .lab{background:#F8F8F8; border-radius:999px; padding:4px 10px; font-size:12px; color:var(--ink2);}
+.bf-period .val{font-size:12px; font-weight:700; white-space:nowrap;}
+.bf-period .btn-fill{margin-left:auto; cursor:not-allowed;}
+.bf-as-row{display:flex; align-items:flex-end; margin-top:14px;}
+.bf-as-row b{font-size:18px; font-weight:700;}
+.bf-as-row span{margin-left:auto; font-size:12px; font-weight:700; color:var(--green6);}
+.bf-gtrack{height:6px; border-radius:6px; background:#E9E9E9; margin-top:8px;}
+.bf-off{font-size:12px; color:var(--ink); margin-top:6px;}
+.bf-charts{margin-top:28px;}
+
+/* ---- Figma 기존화면(60:3) 수치 맞춤 ---- */
+#sheet-before{gap:0;}
+#sheet-before > h1.page{margin:0 0 30px;}
+#bf-notice{position:relative; background:rgba(77,94,255,.1); border-radius:8px; padding:14px 40px 14px 16px; font-size:12px; line-height:14.64px; color:#212121;}
+#bf-notice .x{position:absolute; right:35px; top:12px; margin:0; padding:0; opacity:1; line-height:0;}
+#bf-notice .x img{display:block;}
+.bf-sec{display:flex; flex-direction:column;}
+.bf-sec > h2.sec{line-height:32.88px;}
+.bf-proj > h2.sec{margin-bottom:24px;}
+.bf-proj > .bf-label{margin-bottom:12px;}
+.bf-proj > .bf-ded{margin-bottom:24px;}
+.bf-proj > .bf-label-row{margin-bottom:12px; align-items:flex-end;}
+.bf-label{gap:6px; align-items:flex-end; line-height:18.76px;}
+.bf-cnt{letter-spacing:0;}
+.bf-cnt.g{background:rgba(0,209,121,.1); color:#212121;}
+.bf-cnt.b{background:rgba(77,94,255,.1); color:#212121;}
+.bf-ded{gap:10px; padding:16px; background:#000E44 url(img/before/ded-bg.png) center / cover no-repeat;}
+.bf-ded .ic{display:block; width:39px; height:30px; flex:0 0 39px; overflow:hidden; background:rgba(255,255,255,.12);}
+.bf-ded .ic img{display:block; width:39px; height:30px; object-fit:cover;}
+.bf-ded .t{font-size:16px; line-height:21.44px;}
+.bf-ded .d{display:block; margin-top:2px; font-size:14px; line-height:18.76px; color:rgba(255,255,255,.8);}
+.bf-ded .bf-contact{gap:6px; padding:10px 14px 11px 13px; color:#212121; line-height:14.64px;}
+.bf-ded .bf-contact img{display:block;}
+.bf-create{display:inline-flex; align-items:center; justify-content:center; gap:6px; width:156px; height:42px; background:#212121; color:#fff; border:0; border-radius:6px; font-size:12px; line-height:14.64px; font-weight:700;}
+.bf-create:hover{background:#000;}
+.bf-create img{display:block;}
+.bf-tbl{background:#F8F8F8; border-radius:8px; padding:20px 24px 24px; display:flex; flex-direction:column; gap:12px;}
+.bf-th, .bf-tr{grid-template-columns:345px 1px 1fr 1fr 1fr; padding:0;}
+.bf-th{height:15px; font-size:12px; line-height:14.64px; font-weight:700;}
+.bf-th span:first-child, .bf-tr .nm{padding-left:36px;}
+.bf-th .dv{display:block; width:1px; height:15px; background:#E9E9E9;}
+.bf-tr{height:60px; border-color:#E9E9E9; font-size:16px; line-height:21.44px;}
+.bf-tr .nm{border-right:0; height:auto; font-size:14px; line-height:18.76px;}
+.bf-tr .dv{display:block; width:1px; height:20px; background:#E9E9E9;}
+.bf-tr .u{font-weight:500;}
+.bf-usage{padding-top:31px;}
+.bf-usage > h2.sec{margin-bottom:16px;}
+.bf-usage-card{background:#F8F8F8; border-radius:8px; padding:16px 24px 24px;}
+.bf-usage-card .bf-tabs{height:43px; align-items:center; gap:32px; padding:0;}
+.bf-usage-card .bf-tab{font-size:20px; line-height:24.3px; letter-spacing:0; color:#A5A5A5; padding:0;}
+.bf-usage-card .bf-tab[aria-selected="true"]{color:#000; padding-bottom:14px;}
+.bf-usage-card .bf-tab[aria-selected="true"]::after{border-radius:9999px; background:#212121;}
+.bf-usage-card .bf-tab .badge{background:#00B071; color:#fff; border-radius:6px; padding:4px 6px; font-size:10px; line-height:10px; letter-spacing:0;}
+.bf-usage-card .bf-body{padding:8px 0 0;}
+.bf-usage-card .bf-body > .duo:first-child{padding-top:24px;}
+.bf-usage-card .bf-charts{margin-top:0; padding-top:24px;}
+.bf-head{min-height:26px; margin-bottom:8px; line-height:18.76px;}
+.bf-head .r{gap:10px; color:#A5A5A5; line-height:14.64px;}
+.bf-head .bf-i{display:block; width:14px; height:14px; margin:1px 1px 1px 3px; border:0; border-radius:0;}
+#bf-switch{width:47px; height:24px; flex:0 0 47px; padding:2px; background:#D1D1D1;}
+#bf-switch i{width:20px; height:20px; box-shadow:none;}
+#bf-switch[aria-checked="true"]{background:var(--green);}
+#bf-switch[aria-checked="true"] i{transform:translateX(23px);}
+.bf-card .legend{gap:20px; font-size:12px; line-height:14.64px;}
+.bf-card:has(.bf-period){min-height:131px; padding:16px 20px 20px; display:flex; flex-direction:column; justify-content:center;}
+.bf-period{justify-content:space-between; gap:8px;}
+.bf-period .lab{color:#4D4D4D; line-height:14.64px;}
+.bf-period .val{color:#212121; line-height:14.64px;}
+.bf-editcap{margin-left:auto; display:inline-flex; align-items:center; gap:6px; background:#D1D1D1; color:#797979; border:0; border-radius:6px; padding:10px 14px 11px 13px; font-size:12px; line-height:14.64px; font-weight:700; cursor:not-allowed;}
+.bf-editcap img{display:block;}
+.bf-as-row{margin-top:12px; justify-content:space-between;}
+.bf-as-row b{line-height:24.66px; color:#212121;}
+.bf-as-row span{color:#00B071; line-height:14.64px;}
+.bf-gtrack{border-radius:4px; margin-top:8px;}
+.bf-off{margin-top:4px; line-height:14.64px; color:#212121;}
+.bf-charts .chart-label{font-size:14px; line-height:18.76px; margin-bottom:7px; color:#212121;}
+.bf-charts .chartcard{border-color:#E9E9E9; border-radius:6px; height:429px; display:flex; flex-direction:column;}
+.bf-charts .ch-top{height:77px; flex:0 0 77px; padding:18px 24px 18px 18px; border-bottom:1px solid #E9E9E9; display:flex; flex-direction:column; justify-content:center; gap:2px;}
+.bf-charts .ch-top .v{font-size:18px; line-height:24.66px; letter-spacing:0;}
+.bf-charts .ch-top .l{font-size:12px; line-height:14.64px; color:#797979;}
+.bf-charts .ch-body{flex:1; padding:18px 18px 0 23px;}
+.bf-charts .legend{font-size:11px; line-height:14px; font-weight:700; color:#212121; gap:8px 12px !important;}
+.bf-charts .legend i{width:10px; height:10px; margin-right:6px; vertical-align:-1px;}
+.bf-plan{padding-top:29px;}
+.bf-plan > h2.sec{margin-bottom:16px;}
+.bf-plan .bf-panel{background:#F8F8F8; border-radius:8px;}
+.bf-plan .card{border-radius:8px;}
+.bf-plan .plan-top{padding:20px 24px 18px; border-bottom-color:#E9E9E9;}
+.bf-plan .plan-top .t{font-size:14px; line-height:18.76px;}
+.bf-plan .plan-top .up{gap:6px; color:#212121; font-size:12px; line-height:14.64px;}
+.bf-plan .plan-top .up img{display:block; margin:0 2px;}
+.bf-plan .plan-body{padding:18px 24px 19px;}
+.bf-plan .plan-name{gap:6px; margin-bottom:12px;}
+.bf-plan .plan-name b{font-size:18px; line-height:24.66px; letter-spacing:0;}
+.bf-plan .plan-name .badge{background:#F8F8F8; border:1px solid #E9E9E9; color:#3042E6; border-radius:9999px; padding:3px 9px 4px; font-size:12px; line-height:14.64px;}
+.bf-plan .feats{gap:24px; color:#212121; font-size:12px; line-height:14.64px;}
+.bf-plan .feats span{gap:8px;}
+.bf-plan .feats .ck{width:14px; height:14px; flex:0 0 14px; border-radius:0; background:url(img/before/check.svg) center / 14px 14px no-repeat;}
+.bf-plan .feats .ck svg{display:none;}
+.bf-plan .pay-empty{height:90px; padding:0;}
+.bf-addpay{display:inline-flex; align-items:center; gap:6px; background:none; border:0; border-radius:6px; padding:10px 14px 11px 13px; font-size:12px; line-height:14.64px; font-weight:700; color:#212121;}
+.bf-addpay:hover{background:#F8F8F8;}
+.bf-addpay img{display:block;}
+
+@media (max-width:991px){
+  .rail-in{flex-wrap:wrap;}
+  .bf-hero{height:auto; min-height:175px; padding:24px 16px;}
+  .bf-hero h3{font-size:20px; line-height:1.3;}
+  .bf-hero p{font-size:12px; line-height:1.45;}
+  .bf-hero .cta-row{padding-top:14px;}
+  .bf-hero .bf-x{right:12px; top:12px;}
+  .bf-usage-card{padding:14px 14px 18px;}
+  .bf-usage-card .bf-tabs{gap:18px;}
+  .bf-usage-card .bf-tab{font-size:16px;}
+  #bf-notice{padding:12px 40px 12px 13px;}
+  #bf-notice .x{right:12px;}
+  .seg-view{flex:1 0 100%; margin-right:0;}
+  body.view-before .rail-note{display:none;}
+  .bf-panel{padding:16px;}
+  .bf-ded{height:auto; padding:14px; flex-wrap:wrap; row-gap:10px; background-size:auto 100%; background-position:right center;}
+  .bf-ded .bf-contact{margin-left:52px;}
+  .bf-label-row{flex-wrap:wrap;}
+  .bf-tbl{padding:14px;}
+  .bf-th{display:none;}
+  .bf-tr .dv{display:none;}
+  .bf-tr{grid-template-columns:1fr 1fr; height:auto; row-gap:6px; padding:14px; text-align:left; font-size:13px;}
+  .bf-tr .nm{grid-column:1 / -1; border:0; padding-left:0; height:auto;}
+  .bf-tr span[data-l]::before{content:attr(data-l); display:block; font-size:11px; color:var(--ink3); font-weight:600;}
+  .bf-tabs{padding:14px 14px 0; gap:18px;}
+  .bf-tab{font-size:16px;}
+  .bf-body{padding:18px 14px 0;}
+  .bf-head{flex-wrap:wrap;}
+}
 </style>
 
 <div class="rail">
   <div class="rail-in">
-    <div class="seg" role="group" aria-label="시나리오 선택">
+    <div class="seg seg-view" role="group" aria-label="화면 선택">
+      <button id="v-before" aria-pressed="false">개선 전 <span class="en">BEFORE</span></button>
+      <button id="v-after" aria-pressed="true">개선안 <span class="en">AFTER</span></button>
+    </div>
+    <span class="rail-note">2026.08 과제 진행 당시의 기존 Overview를 Figma 원본 기준으로 재현했습니다</span>
+    <div class="seg" id="sc-seg" role="group" aria-label="시나리오 선택">
       <button id="sc-new" aria-pressed="true">신규 유저</button>
       <button id="sc-paid" aria-pressed="false">유료 사용자</button>
     </div>
@@ -882,68 +1097,68 @@ body.modal-open .modal-back{display:flex;}
   </div>
 </div>
 
-<div class="console" id="console" data-scenario="new" data-step="2" data-call="idle">
+<div class="console" id="console" data-view="after" data-scenario="new" data-step="2" data-call="idle">
 
         <!-- ================= LNB ================= -->
         <aside class="lnb">
           <div class="lnb-top">
             <span class="wordmark" role="img" aria-label="NODIT">
-              <svg width="81.67" height="20" viewBox="0 0 98 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.4776 2.91594L10.4622 0L2.35279 4.71444L0.142822 5.99929V18.0007L3.08898 19.7133V7.71194L10.4608 3.4253L12.53 4.62859V16.5112L15.4762 14.7987V2.91594H15.4776ZM20.7801 6.00071L17.834 4.28806V16.288L10.4608 20.5747L8.39149 19.3714V7.48731L5.44533 9.19997V21.0826L10.4622 24L20.7815 17.9993V6.00071H20.7801Z" fill="currentColor"/><path d="M97.8828 6.80821H93.4548V19.8012H90.0802V6.80821H85.6746V3.97217H97.8828V6.80821Z" fill="currentColor"/><path d="M82.8775 19.8012H79.5022V3.97217H82.8775V19.8012Z" fill="currentColor"/><path d="M67.6476 19.8012H62.5627V3.97217H67.6038C72.9734 3.97217 76.3706 7.24789 76.3706 11.8867C76.3706 16.5254 72.9954 19.8012 67.6476 19.8012ZM67.5599 6.80821H65.938V16.9651H67.6038C70.979 16.9651 72.9734 14.7667 72.9734 11.8867C72.9734 9.02869 70.979 6.80821 67.5599 6.80821Z" fill="currentColor"/><path d="M43.4495 11.8864C43.4495 7.33551 46.9343 3.66406 51.7122 3.66406C56.4683 3.66406 59.9751 7.31353 59.9751 11.8864C59.9751 16.5031 56.4902 20.1086 51.7122 20.1086C46.9343 20.1086 43.4495 16.5031 43.4495 11.8864ZM46.8467 11.8864C46.8467 14.7224 48.863 17.0088 51.7122 17.0088C54.5615 17.0088 56.5779 14.7224 56.5779 11.8864C56.5779 9.07229 54.5615 6.76391 51.7122 6.76391C48.863 6.76391 46.8467 9.07229 46.8467 11.8864Z" fill="currentColor"/><path d="M40.8938 20.0427H40.7842L32.1269 11.7104L31.0968 10.809V19.8008H27.7874V3.72998H27.9188L36.5542 12.0622L37.5624 12.9635V3.97181H40.8938V20.0427Z" fill="currentColor"/></svg>
+              <svg width="98" height="24" viewBox="0 0 98 24" fill="none" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M15.4776 2.91594L10.4622 0L2.35279 4.71444L0.142822 5.99929V18.0007L3.08898 19.7133V7.71194L10.4608 3.4253L12.53 4.62859V16.5112L15.4762 14.7987V2.91594H15.4776ZM20.7801 6.00071L17.834 4.28806V16.288L10.4608 20.5747L8.39149 19.3714V7.48731L5.44533 9.19997V21.0826L10.4622 24L20.7815 17.9993V6.00071H20.7801Z" fill="currentColor"/><path d="M97.8828 6.80821H93.4548V19.8012H90.0802V6.80821H85.6746V3.97217H97.8828V6.80821Z" fill="currentColor"/><path d="M82.8775 19.8012H79.5022V3.97217H82.8775V19.8012Z" fill="currentColor"/><path d="M67.6476 19.8012H62.5627V3.97217H67.6038C72.9734 3.97217 76.3706 7.24789 76.3706 11.8867C76.3706 16.5254 72.9954 19.8012 67.6476 19.8012ZM67.5599 6.80821H65.938V16.9651H67.6038C70.979 16.9651 72.9734 14.7667 72.9734 11.8867C72.9734 9.02869 70.979 6.80821 67.5599 6.80821Z" fill="currentColor"/><path d="M43.4495 11.8864C43.4495 7.33551 46.9343 3.66406 51.7122 3.66406C56.4683 3.66406 59.9751 7.31353 59.9751 11.8864C59.9751 16.5031 56.4902 20.1086 51.7122 20.1086C46.9343 20.1086 43.4495 16.5031 43.4495 11.8864ZM46.8467 11.8864C46.8467 14.7224 48.863 17.0088 51.7122 17.0088C54.5615 17.0088 56.5779 14.7224 56.5779 11.8864C56.5779 9.07229 54.5615 6.76391 51.7122 6.76391C48.863 6.76391 46.8467 9.07229 46.8467 11.8864Z" fill="currentColor"/><path d="M40.8938 20.0427H40.7842L32.1269 11.7104L31.0968 10.809V19.8008H27.7874V3.72998H27.9188L36.5542 12.0622L37.5624 12.9635V3.97181H40.8938V20.0427Z" fill="currentColor"/></svg>
             </span>
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="2" stroke="#8A8A8A"/><path d="M10 2.5v11" stroke="#8A8A8A"/></svg>
+            <img src="img/lnb/toggle.svg" width="20" height="20" alt="">
             <button class="lnb-x" id="lnb-x" aria-label="메뉴 닫기">×</button>
           </div>
 
           <div class="ws-card" data-act="workspace" role="button" tabindex="0">
             <span class="ws-left">
-              <span class="ws-av"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><circle cx="8" cy="5.5" r="2.6"/><path d="M2.6 14c.5-3 2.7-4.4 5.4-4.4S12.9 11 13.4 14H2.6Z"/></svg></span>
+              <img class="ws-av" src="img/lnb/avatar.svg" width="30" height="30" alt="">
               <span>
                 <span class="t">Personal</span>
-                <span class="n">Terra Choe</span>
+                <span class="n" id="ws-name">Terra Choe</span>
               </span>
             </span>
-            <span class="ch">›</span>
+            <img class="ch" src="img/lnb/ws-chevron.svg" width="8" height="8" alt="">
           </div>
 
           <div class="lnb-group">WORKSPACE</div>
-          <a class="lnb-item on" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 7 8 2.5 13.5 7v6a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1V7Z" stroke="currentColor" stroke-width="1.3"/></svg>Overview</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 4.5A1.5 1.5 0 0 1 3.5 3H6l1.4 1.6h5.1A1.5 1.5 0 0 1 14 6.1v6.4A1.5 1.5 0 0 1 12.5 14h-9A1.5 1.5 0 0 1 2 12.5v-8Z" stroke="currentColor" stroke-width="1.3"/></svg>Projects</a>
-          <a class="lnb-item" href="https://nodit.lambda256.io/chains" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="3.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="3.5" cy="12.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="12.5" cy="12.5" r="1.8" stroke="currentColor" stroke-width="1.3"/><path d="M7 5 4.5 10.8M9 5l2.5 5.8" stroke="currentColor" stroke-width="1.3"/></svg>Chains</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 13V7m5 6V3m5 10V9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>Datashare<span class="pill">BETA</span></a>
+          <a class="lnb-item on" href="#!"><span class="ic"><img src="img/lnb/overview.svg" alt=""></span>Overview</a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/projects.svg" alt=""></span>Projects</a>
+          <a class="lnb-item" href="https://nodit.lambda256.io/chains" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/chains.svg" alt=""></span>Chains</a>
+          <a class="lnb-item" href="#!"><span class="ic dot"><img src="img/lnb/datashare.svg" alt=""></span>Datashare<span class="pill">BETA</span></a>
 
           <div class="lnb-group">MONITOR</div>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h3l2-4.5L9.5 12l2-4h2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Request Logs</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 11a3 3 0 1 1 3-3M8 5a3 3 0 1 1 3 3M12 11a3 3 0 1 1-3 3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Webhook</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 4.5 12 12M12 4.5 4 12" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>x402 Logs</a>
-          <a class="lnb-item" href="https://health.nodit.io" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 8.5 7 10l3.5-3.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Status<span class="ext">↗</span></a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/request-logs.svg" alt=""></span>Request Logs</a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/webhook.svg" alt=""></span>Webhook</a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/x402-logs.svg" alt=""></span>x402 Logs</a>
+          <a class="lnb-item" href="https://health.nodit.io" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/status.svg" alt=""></span>Status<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
 
-          <div class="lnb-group">SERVICES <span>⌃</span></div>
-          <a class="lnb-item" href="https://www.nodit.io/products/dedicated-clusters" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="3" width="11" height="10" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M2.5 6.5h11M6 6.5V13" stroke="currentColor" stroke-width="1.2"/></svg>Dedicated Cluster<span class="ext">↗</span></a>
-          <a class="lnb-item" href="https://x402.nodit.io/" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="10" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M8.5 8 13 3.5M11 3h2.5V5.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>x402 Playground<span class="ext">↗</span></a>
-          <a class="lnb-item" href="https://datasquare.nodit.io/" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 12.5 6 8l2.5 2.5L13.5 4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Datasquare</a>
-          <a class="lnb-item" href="https://www.nodit.io/products/mcp" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="4" cy="8" r="1.8" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="4.5" r="1.6" stroke="currentColor" stroke-width="1.3"/><circle cx="12" cy="11.5" r="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.6 7.2 10.4 5M5.6 8.8l4.8 2.2" stroke="currentColor" stroke-width="1.2"/></svg>Nodit MCP</a>
+          <div class="lnb-group">SERVICES <img src="img/lnb/chevron-up.svg" width="10" height="10" alt=""></div>
+          <a class="lnb-item" href="https://www.nodit.io/products/dedicated-clusters" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/dedicated.svg" alt=""></span>Dedicated Cluster<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
+          <a class="lnb-item" href="https://x402.nodit.io/" target="_blank" rel="noopener noreferrer"><span class="ic dot"><img src="img/lnb/x402-playground.svg" alt=""></span>x402 Playground<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
+          <a class="lnb-item" href="https://datasquare.nodit.io/" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/datasquare.svg" alt=""></span>Datasquare</a>
+          <a class="lnb-item" href="https://www.nodit.io/products/mcp" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/mcp.svg" alt=""></span>Nodit MCP</a>
 
-          <div class="lnb-group">APIs <span>⌃</span></div>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 6h5M5.5 9h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Asset &amp; Account</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 6h5M5.5 9h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Payments &amp; Transfers</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="3" y="2.5" width="10" height="11" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M5.5 6h5M5.5 9h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>Txs &amp; Provenance</a>
+          <div class="lnb-group">APIs <img src="img/lnb/chevron-up.svg" width="10" height="10" alt=""></div>
+          <a class="lnb-item" href="#!"><span class="ic dot"><img src="img/lnb/asset.svg" alt=""></span>Asset &amp; Account</a>
+          <a class="lnb-item" href="#!"><span class="ic dot"><img src="img/lnb/payments.svg" alt=""></span>Payments &amp; Transfers</a>
+          <a class="lnb-item" href="#!"><span class="ic dot"><img src="img/lnb/txs.svg" alt=""></span>Txs &amp; Provenance</a>
 
           <div class="lnb-group">MANAGE</div>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6" cy="6" r="2.3" stroke="currentColor" stroke-width="1.3"/><path d="M2 13c.5-2.2 2-3.2 4-3.2s3.5 1 4 3.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M11 5.2a2 2 0 0 1 0 3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Team</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2" y="4" width="12" height="8.5" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M2 7h12" stroke="currentColor" stroke-width="1.3"/></svg>Billing</a>
-          <a class="lnb-item" href="#!"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 6V4.5h11V6a1.5 1.5 0 0 0 0 4v1.5h-11V10a1.5 1.5 0 0 0 0-4Z" stroke="currentColor" stroke-width="1.3"/></svg>Coupons</a>
+          <a class="lnb-item" href="#!"><span class="ic dot"><img src="img/lnb/team.svg" alt=""></span>Team</a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/billing.svg" alt=""></span>Billing</a>
+          <a class="lnb-item" href="#!"><span class="ic"><img src="img/lnb/coupons.svg" alt=""></span>Coupons</a>
 
           <div class="lnb-group">RESOURCES</div>
-          <a class="lnb-item" href="https://developer.nodit.io/" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 4.2C6.8 3.2 5 3 3 3.2v8.6c2-.2 3.8 0 5 1 1.2-1 3-1.2 5-1V3.2c-2-.2-3.8 0-5 1Zm0 0v8.6" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Docs<span class="ext">↗</span></a>
-          <a class="lnb-item" href="https://blog.nodit.io" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 12.5c1-4 3.5-7 8-8-1 4.5-3.5 7-8 8Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>Blog<span class="ext">↗</span></a>
-          <a class="lnb-item" href="https://www.nodit.io/" target="_blank" rel="noopener noreferrer"><svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5v4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Nodit.io<span class="ext">↗</span></a>
+          <a class="lnb-item" href="https://developer.nodit.io/data/data-api/api-overview/" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/docs.svg" alt=""></span>Docs<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
+          <a class="lnb-item" href="https://blog.nodit.io" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/blog.svg" alt=""></span>Blog<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
+          <a class="lnb-item" href="https://www.nodit.io/" target="_blank" rel="noopener noreferrer"><span class="ic"><img src="img/lnb/nodit-io.svg" alt=""></span>Nodit.io<img class="ext" src="img/lnb/external.svg" width="12" height="12" alt=""></a>
         </aside>
 
         <!-- ================= MAIN ================= -->
         <div class="main">
           <div class="gnb">
             <button class="gnb-menu" id="lnb-btn" aria-label="메뉴 열기"><svg width="19" height="19" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 6h13M3.5 10h13M3.5 14h13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-            <button class="goto" data-act="goto-project" style="background:none;border:0;padding:0">Go to Project <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button class="goto" data-act="goto-project" style="background:none;border:0;padding:0">Go to Project <img src="img/gnb/caret.svg" width="8" height="8" alt=""></button>
             <span class="right">
               <span class="gnb-promo">🚀 Find the best plan for your business!</span>
               <span class="anno-host">
@@ -951,14 +1166,159 @@ body.modal-open .modal-back{display:flex;}
                 <button class="anno-pin" data-note="1" aria-expanded="false">1</button>
                 <span class="pop"></span>
               </span>
-              <button class="icn" data-act="noti" aria-label="알림" style="background:none;border:0;padding:0"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M4.5 7.5a4.5 4.5 0 0 1 9 0c0 3 1 4 1 4h-11s1-1 1-4Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M7.5 14a1.6 1.6 0 0 0 3 0" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></button>
-              <a class="icn" href="https://developer.nodit.io/" target="_blank" rel="noopener noreferrer" aria-label="문서"><svg width="17" height="17" viewBox="0 0 18 18" fill="none" aria-hidden="true"><rect x="4" y="2.5" width="10" height="13" rx="1.6" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 6h5M6.5 9h5M6.5 12h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg></a>
-              <button class="me" data-act="account" style="background:none;border:0;padding:0"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.6" r="2.4" stroke="currentColor" stroke-width="1.3"/><path d="M3 13.5c.6-2.6 2.6-3.9 5-3.9s4.4 1.3 5 3.9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>Terra Choe ⌄</button>
+              <button class="icn" data-act="noti" aria-label="알림" style="background:none;border:0;padding:0"><img src="img/gnb/bell.svg" width="14" height="16" alt=""></button>
+              <a class="icn" href="https://developer.nodit.io/data/data-api/api-overview/" target="_blank" rel="noopener noreferrer" aria-label="문서"><img src="img/gnb/docs.svg" width="14" height="16" alt=""></a>
+              <button class="me" data-act="account"><img src="img/gnb/account.svg" width="14" height="14" alt=""><span class="me-n" id="me-name">Terra Choe</span><img src="img/gnb/caret.svg" width="8" height="8" alt=""></button>
             </span>
           </div>
 
           <div class="scroll" id="scroll">
-            <div class="sheet">
+            <!-- ================= BEFORE : 기존 Overview 재현 ================= -->
+            <div class="sheet" id="sheet-before">
+
+              <h1 class="page">Overview</h1>
+
+              <div class="notice" id="bf-notice">
+                <span><b>[Notice]</b> On September 8, your Starter Plan will transition to a 30-day Free Trial ending October 8, after which service access will be suspended.</span>
+                <button class="x" data-bf="notice-x" aria-label="공지 닫기"><img src="img/before/close-dark.svg" width="18" height="18" alt=""></button>
+              </div>
+
+              <!-- 프로모션 배너 (Figma 65:10) -->
+              <div class="bf-hero-wrap" id="bf-hero-wrap">
+                <div class="bf-hero" id="bf-hero" aria-roledescription="carousel" aria-label="프로모션 배너">
+                  <h3>Non-Custodial Solana Staking, Built to Institutional Standard</h3>
+                  <p>Top exchanges trust Nodit to run their digital asset infrastructure. Now institutions can earn more at the same level of security.</p>
+                  <div class="cta-row"><button class="cta" data-bf="promo-cta">Start Staking <img src="img/before/arrow-right.svg" width="14" height="14" alt=""></button></div>
+                  <button class="bf-x" data-bf="hero-x" aria-label="배너 닫기"><img src="img/before/close-white.svg" width="18" height="18" alt=""></button>
+                </div>
+                <div class="bf-dots" id="bf-dots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+              </div>
+
+              <!-- My Project -->
+              <div class="bf-sec bf-proj">
+                <h2 class="sec">My Project</h2>
+                <div class="bf-label">Dedicated Projects <span class="bf-cnt g">0 PROJECT</span></div>
+                <div class="bf-ded">
+                  <span class="ic"><img src="img/before/ded-icon.png" width="39" height="30" alt=""></span>
+                  <span>
+                    <span class="t" style="display:block">Need more performance?</span>
+                    <span class="d">Upgrade to Dedicated and get fully isolated resources for stable, high-performance access.</span>
+                  </span>
+                  <button class="bf-contact" data-bf="contact"><img src="img/before/external.svg" width="14" height="14" alt="">Contact Us</button>
+                </div>
+                <div class="bf-label-row">
+                  <div class="bf-label">Elastic Projects <span class="bf-cnt b">1 /1 PROJECTS</span></div>
+                  <button class="bf-create" data-bf="create"><img src="img/before/plus-white.svg" width="14" height="14" alt="">Create New Project</button>
+                </div>
+                <div class="bf-panel bf-tbl">
+                  <div class="bf-th"><span>Project Name</span><i class="dv"></i><span>Request (24h)</span><span>Failed Request (24h)</span><span>Created On</span></div>
+                  <div class="bf-tr" data-bf="open-project" role="button" tabindex="0">
+                    <span class="nm">My First Project</span><i class="dv"></i>
+                    <span class="u" data-l="Request (24h)">0</span>
+                    <span data-l="Failed Request (24h)">0</span>
+                    <span data-l="Created On">2026-08-14</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Usage Overview -->
+              <div class="bf-sec bf-usage">
+                <h2 class="sec">Usage Overview</h2>
+                <div class="bf-usage-card">
+                  <div class="bf-tabs" role="tablist" aria-label="사용량 유형">
+                    <button class="bf-tab" role="tab" aria-selected="true">Elastic</button>
+                    <button class="bf-tab" role="tab" aria-selected="false" data-bf="ded-tab">Dedicated <span class="badge b-new">NEW</span></button>
+                  </div>
+                  <div class="bf-body">
+                    <div class="duo">
+                      <div>
+                        <div class="bf-head">Prepaid Compute Units <span class="badge b-daily">Daily</span></div>
+                        <div class="bf-card">
+                          <div class="legend">
+                            <span><i style="background:var(--blue)"></i>Used <b>0 CU (0%)</b></span>
+                            <span><i style="background:#EDEEFF"></i>Remaining <b>1,000,000 CU (100%)</b></span>
+                          </div>
+                          <div class="track"><i style="width:0%"></i></div>
+                          <div class="axis"><span>0</span><span>250,000</span><span>500,000</span><span>750,000</span><span>1,000,000</span></div>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="bf-head">Auto-Scaling Usage <img class="bf-i" src="img/before/info.svg" width="14" height="14" alt="">
+                          <span class="r"><span id="bf-as-label">Deactivated</span><button class="switch" id="bf-switch" role="switch" aria-checked="false" aria-label="자동 확장" data-bf="as-switch"><i></i></button></span>
+                        </div>
+                        <div class="bf-card">
+                          <div class="bf-period"><span class="lab">Period</span><span class="val">2026-08-01 ~ 2026-08-21 (Today)</span><button class="bf-editcap" aria-disabled="true" tabindex="-1">Edit Cap <img src="img/before/chevron-right.svg" width="14" height="14" alt=""></button></div>
+                          <div class="bf-as-row"><b>0 CU</b><span>0% CU used</span></div>
+                          <div class="bf-gtrack"></div>
+                          <div class="bf-off">Auto-scaling is off</div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="duo bf-charts">
+                      <div>
+                        <div class="chart-label">By Projects</div>
+                        <div class="chartcard">
+                          <div class="ch-top"><div class="v">100%</div><div class="l">My First Project</div></div>
+                          <div class="ch-body">
+                            <div class="legend" style="margin:0 0 6px 4px"><span><i style="background:#4D5EFF;border-radius:50%"></i>My First Project</span></div>
+                            <div class="chart-host"><div id="bf-chart-proj"></div><div class="chart-tip" id="bf-tip-proj"></div></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div>
+                        <div class="chart-label">By APIs</div>
+                        <div class="chartcard">
+                          <div class="ch-top"><div class="v">100%</div><div class="l">Node APIs</div></div>
+                          <div class="ch-body">
+                            <div class="legend" style="margin:0 0 6px 4px; gap:8px 14px">
+                              <span><i style="background:#4D5EFF;border-radius:50%"></i>Aptos Indexer APIs</span>
+                              <span><i style="background:#F04438;border-radius:50%"></i>Webhook</span>
+                              <span><i style="background:#F79009;border-radius:50%"></i>Stream</span>
+                              <span><i style="background:#FFDC3E;border-radius:50%"></i>Web3 Data APIs</span>
+                              <span><i style="background:#00D179;border-radius:50%"></i>Node APIs</span>
+                              <span><i style="background:#0E9384;border-radius:50%"></i>Node APIs (Subscription)</span>
+                            </div>
+                            <div class="chart-host"><div id="bf-chart-api"></div><div class="chart-tip" id="bf-tip-api"></div></div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- My Plan -->
+              <div class="bf-sec bf-plan">
+                <h2 class="sec">My Plan</h2>
+                <div class="bf-panel">
+                  <div class="duo">
+                    <section class="card" style="border:0">
+                      <div class="plan-top">
+                        <span class="t">Current Plan</span>
+                        <a class="up" href="https://www.nodit.io/pricing" target="_blank" rel="noopener noreferrer"><img src="img/before/lightning.svg" width="10" height="14" alt="">Upgrade</a>
+                      </div>
+                      <div class="plan-body">
+                        <div class="plan-name"><b>Starter</b><span class="badge b-daily">Daily</span></div>
+                        <div class="feats">
+                          <span><i class="ck"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 6.2 4.8 8.4 9.4 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>1,000,000</b> CUs /day</span>
+                          <span><i class="ck"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 6.2 4.8 8.4 9.4 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>300</b> CUs/sec Throughput Limit</span>
+                          <span><i class="ck"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.6 6.2 4.8 8.4 9.4 3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></i><b>1</b> Project</span>
+                        </div>
+                      </div>
+                    </section>
+                    <section class="card" style="border:0">
+                      <div class="plan-top"><span class="t">Payment Details</span></div>
+                      <div class="pay-empty"><button class="bf-addpay" data-bf="add-card"><img src="img/before/plus-dark.svg" width="14" height="14" alt="">Add Payment Method</button></div>
+                    </section>
+                  </div>
+                </div>
+              </div>
+
+              <div style="height:10px"></div>
+            </div>
+
+            <!-- ================= AFTER : 개선안 ================= -->
+            <div class="sheet" id="sheet-after">
 
               <h1 class="page">Overview</h1>
 
@@ -1408,7 +1768,7 @@ body.modal-open .modal-back{display:flex;}
                   </div>
                   <div class="nx-row">
                     <div><div class="t">API 레퍼런스</div><div class="d">콘솔에서 엔드포인트 테스트</div></div>
-                    <span class="b"><a class="btn btn-quiet" href="https://developer.nodit.io/en/api/api-overview/" target="_blank" rel="noopener noreferrer">시도하기 →</a></span>
+                    <span class="b"><a class="btn btn-quiet" href="https://developer.nodit.io/data/data-api/api-overview/" target="_blank" rel="noopener noreferrer">시도하기 →</a></span>
                   </div>
                 </section>
                 <button class="anno-pin" data-note="11" aria-expanded="false">11</button>
@@ -2096,7 +2456,7 @@ function keyHelpModal(){
          '<li><b>Web3 Data API</b> — 지갑 자산, NFT, 토큰 전송 내역을 정리된 형태로 조회</li>' +
          '<li><b>Webhook</b> — 특정 주소나 이벤트가 발생하면 서버로 알림 수신</li>' +
          '<li><b>Stream</b> — 실시간 블록 · 트랜잭션 구독</li></ul>' +
-         '<p style="margin:14px 0 4px"><a class="btn btn-dark" href="https://developer.nodit.io/en/api/api-overview/" target=\"_blank\" rel=\"noopener noreferrer\">API 레퍼런스 열기 ↗</a></p>' +
+         '<p style="margin:14px 0 4px"><a class="btn btn-dark" href="https://developer.nodit.io/data/data-api/api-overview/" target=\"_blank\" rel=\"noopener noreferrer\">API 레퍼런스 열기 ↗</a></p>' +
          '<div class="mnote">키를 복사한 그 자리에서 "그래서 이걸로 뭘 하지?"가 풀려야 첫 호출까지 갑니다 — 개선 포인트 4번.</div>',
     actions:[{label:"닫기"}]});
 }
@@ -2237,6 +2597,106 @@ function buildNotes(){
 /* ---------- 리셋 ---------- */
 $("#reset-btn").addEventListener("click", function(){ location.reload(); });
 
+/* ============================================================
+   BEFORE / AFTER 전환 — 개선 전 화면은 과제 당시 Figma 원본 기준 재현
+   ============================================================ */
+var view = "after";
+function zeros(n){ var a=[]; for(var i=0;i<n;i++) a.push(0); return a; }
+var BF_LABELS = ["2026-08-01","2026-08-05","2026-08-09","2026-08-13","2026-08-17","2026-08-21"];
+var BF_SETS = {
+  "bf-chart-proj":[{n:"My First Project", v:zeros(21), c:"#4D5EFF"}],
+  "bf-chart-api" :[{n:"Node APIs", v:zeros(21), c:"#00D179"}]
+};
+function drawBefore(){
+  if(view !== "before") return;
+  Object.keys(BF_SETS).forEach(function(id){
+    var el = document.getElementById(id);
+    if(!el) return;
+    var w = el.clientWidth;
+    if(!w) return;
+    lineChart(el, BF_SETS[id], BF_LABELS, w, {max:90, ticks:[0,20,40,60,80,90]});
+    /* Figma 원본: 축 라벨 Bold · Y축 12px / X축 11px */
+    Array.prototype.forEach.call(el.querySelectorAll("text"), function(t){
+      t.setAttribute("font-weight","700");
+      if(t.getAttribute("text-anchor") === "end") t.setAttribute("font-size","12");
+    });
+  });
+}
+bindChartHover("bf-chart-proj","bf-tip-proj");
+bindChartHover("bf-chart-api","bf-tip-api");
+var bfTimer;
+window.addEventListener("resize", function(){ clearTimeout(bfTimer); bfTimer = setTimeout(drawBefore, 140); });
+
+/* 회전 배너 — 실제 콘솔처럼 자동으로 넘어간다 */
+var heroIdx = 0, heroTimer = null;
+function showHero(i){
+  var s = $$("#bf-hero .bf-slide");
+  heroIdx = (i + s.length) % s.length;
+  s.forEach(function(el,k){ el.classList.toggle("on", k===heroIdx); });
+  $$("#bf-dots button").forEach(function(b,k){ b.classList.toggle("on", k===heroIdx); b.setAttribute("aria-current", k===heroIdx ? "true" : "false"); });
+}
+function stopHero(){ if(heroTimer) clearInterval(heroTimer); heroTimer = null; }
+function startHero(){
+  stopHero();
+  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+  heroTimer = setInterval(function(){ showHero(heroIdx+1); }, 4500);
+}
+
+var BF_ACTS = {
+  "notice-x": function(){ $("#bf-notice").style.display = "none"; },
+  "hero-x": function(){ $("#bf-hero-wrap").style.display = "none"; stopHero(); },
+  "promo-cta": function(){ toast("프로모션 페이지로 이동"); },
+  "contact": function(){ toast("Contact Us — Dedicated 상담 페이지로 이동"); },
+  "create": function(){ toast("Starter 플랜은 프로젝트 1개까지 — 이미 1 / 1 사용 중", false); },
+  "open-project": function(){ toast("My First Project 상세로 이동 — 기존 콘솔은 여기로 들어가야 API Key가 보였어요"); },
+  "ded-tab": function(){ toast("Dedicated 탭 — 개선안에서도 그대로 유지한 화면이에요"); },
+  "add-card": function(){ toast("결제 수단 추가 — 첫 호출 전에도 결제부터 보입니다"); },
+  "as-switch": function(el){
+    var on = el.getAttribute("aria-checked") !== "true";
+    el.setAttribute("aria-checked", on ? "true" : "false");
+    $("#bf-as-label").textContent = on ? "Activated" : "Deactivated";
+  }
+};
+document.addEventListener("click", function(e){
+  var el = e.target.closest && e.target.closest("[data-bf]");
+  if(!el) return;
+  var fn = BF_ACTS[el.getAttribute("data-bf")];
+  if(!fn) return;
+  e.preventDefault();
+  fn(el);
+});
+document.addEventListener("keydown", function(e){
+  if(e.key !== "Enter" && e.key !== " ") return;
+  var el = e.target.closest && e.target.closest('[data-bf][tabindex="0"]');
+  if(!el) return;
+  e.preventDefault();
+  var fn = BF_ACTS[el.getAttribute("data-bf")];
+  if(fn) fn(el);
+});
+
+function setView(v){
+  view = (v === "before") ? "before" : "after";
+  cs.setAttribute("data-view", view);
+  document.body.classList.toggle("view-before", view === "before");
+  $("#v-before").setAttribute("aria-pressed", view === "before");
+  $("#v-after").setAttribute("aria-pressed", view === "after");
+  /* 기존 화면은 'Terra', 개선안은 'Terra Choe' (각 Figma 원본 기준) */
+  var who = view === "before" ? "Terra" : "Terra Choe";
+  if($("#ws-name")) $("#ws-name").textContent = who;
+  if($("#me-name")) $("#me-name").textContent = who;
+  $("#scroll").scrollTop = 0;
+  closeLnb();
+  try{ history.replaceState(null, "", "#" + view); }catch(e){}
+  if(view === "before"){ drawBefore(); }
+  else { stopHero(); drawCharts(); }
+}
+$("#v-before").addEventListener("click", function(){ setView("before"); });
+$("#v-after").addEventListener("click", function(){ setView("after"); });
+window.addEventListener("hashchange", function(){
+  var h = location.hash.replace("#","");
+  if((h === "before" || h === "after") && h !== view) setView(h);
+});
+
 /* ---------- init ---------- */
 setUsage(0,1000000);
 setAutoScale(false,0);
@@ -2244,6 +2704,7 @@ setStep(2);
 showTrend("empty");
 buildNotes();
 renderPromo();
+setView(location.hash === "#before" ? "before" : "after");
 })();
 </script>
 

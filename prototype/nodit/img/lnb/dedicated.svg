@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/Dedicated Cluster" clip-path="url(#clip0_0_100)">
+<path id="Vector" d="M12.21 1.31H1.79C1.26 1.31 0.84 1.74 0.84 2.26V6.05C0.84 6.58 1.26 7 1.79 7H12.21C12.74 7 13.16 6.58 13.16 6.05V2.26C13.16 1.74 12.74 1.31 12.21 1.31Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_2" d="M3.68 5.01C4.15 5.01 4.53 4.63 4.53 4.16C4.53 3.69 4.15 3.31 3.68 3.31C3.21 3.31 2.83 3.69 2.83 4.16C2.83 4.63 3.21 5.01 3.68 5.01Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_3" d="M7.47 4.16H10.79" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_4" d="M1.79 7C1.54 7 1.29 7.1 1.12 7.28C0.94 7.46 0.84 7.7 0.84 7.95V11.74C0.84 11.99 0.94 12.23 1.12 12.41C1.29 12.59 1.54 12.69 1.79 12.69H12.21C12.46 12.69 12.71 12.59 12.88 12.41C13.06 12.23 13.16 11.99 13.16 11.74V7.95C13.16 7.7 13.06 7.46 12.88 7.28C12.71 7.1 12.46 7 12.21 7" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_5" d="M3.68 10.69C4.15 10.69 4.53 10.31 4.53 9.84C4.53 9.37 4.15 8.99 3.68 8.99C3.21 8.99 2.83 9.37 2.83 9.84C2.83 10.31 3.21 10.69 3.68 10.69Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_6" d="M7.47 9.84H10.79" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_100">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

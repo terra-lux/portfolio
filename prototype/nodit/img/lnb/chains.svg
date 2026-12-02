@@ -1,0 +1,15 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/Chains" clip-path="url(#clip0_0_72)">
+<path id="Vector" d="M2.19 9.88V7.96C2.19 7.71 2.29 7.46 2.47 7.28C2.65 7.1 2.9 7 3.15 7H10.85C11.1 7 11.35 7.1 11.53 7.28C11.71 7.46 11.81 7.71 11.81 7.96V9.88" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_2" d="M7 4.12V9.89" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_3" d="M5.56 2.19V3.15C5.56 3.68 5.99 4.11 6.52 4.11H7.48C8.01 4.11 8.44 3.68 8.44 3.15V2.19C8.44 1.66 8.01 1.23 7.48 1.23H6.52C5.99 1.23 5.56 1.66 5.56 2.19Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_4" d="M5.56 10.85V11.81C5.56 12.34 5.99 12.77 6.52 12.77H7.48C8.01 12.77 8.44 12.34 8.44 11.81V10.85C8.44 10.32 8.01 9.89 7.48 9.89H6.52C5.99 9.89 5.56 10.32 5.56 10.85Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_5" d="M0.75 10.85V11.81C0.75 12.34 1.18 12.77 1.71 12.77H2.67C3.2 12.77 3.63 12.34 3.63 11.81V10.85C3.63 10.32 3.2 9.89 2.67 9.89H1.71C1.18 9.89 0.75 10.32 0.75 10.85Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_6" d="M10.37 10.85V11.81C10.37 12.34 10.8 12.77 11.33 12.77H12.29C12.82 12.77 13.25 12.34 13.25 11.81V10.85C13.25 10.32 12.82 9.89 12.29 9.89H11.33C10.8 9.89 10.37 10.32 10.37 10.85Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+</g>
+<defs>
+<clipPath id="clip0_0_72">
+<rect width="14" height="14" fill="white"/>
+</clipPath>
+</defs>
+</svg>

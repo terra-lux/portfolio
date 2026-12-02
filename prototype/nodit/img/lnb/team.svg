@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="22" height="16" viewBox="0 0 22 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon">
+<g id="icon/Team">
+<path id="Vector" d="M5.53 8.33C6.65 8.33 7.57 7.41 7.57 6.29C7.57 5.16 6.65 4.25 5.53 4.25C4.4 4.25 3.49 5.16 3.49 6.29C3.49 7.41 4.4 8.33 5.53 8.33Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_2" d="M1.4 13.75H5.53H9.66V13.35C9.65 12.78 9.46 12.23 9.12 11.73C8.78 11.24 8.28 10.83 7.69 10.53C7.09 10.23 6.41 10.06 5.71 10.04C5.65 10.03 5.59 10.03 5.53 10.03C5.47 10.03 5.4 10.03 5.34 10.04C4.64 10.06 3.96 10.23 3.37 10.53C2.77 10.83 2.28 11.24 1.94 11.73C1.59 12.23 1.41 12.78 1.4 13.35V13.75Z" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_3" d="M9.26 8.14C9.56 7.92 10.25 7.36 10.25 6.23C10.25 5.14 9.49 4.5 9.11 4.25" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+<path id="Vector_4" d="M11.58 13.75H12.6V13.35C12.59 12.78 12.41 12.23 12.06 11.73C11.72 11.24 11.23 10.83 10.63 10.53" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" stroke="#A5A5A5"/>
+</g>
+<circle id="dot/new" cx="19" cy="3" r="3" fill="#00D179"/>
+</g>
+</svg>
