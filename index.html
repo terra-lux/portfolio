@@ -98,8 +98,8 @@ button{font:inherit;color:inherit}
 :root[data-theme="dark"] .hv .tl{background:rgba(6,9,15,.7);box-shadow:none}
 
 @media (prefers-reduced-motion:reduce){.hv .trk{animation:none!important}}
-.hero .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.65;color:var(--muted);border:1px solid var(--thumb-line);background:color-mix(in srgb,var(--surface) 70%,transparent);border-radius:999px;padding:5px 14px}
-.hero .eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--accent);display:block;animation:hblink 1.6s ease-in-out infinite}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:18px;font-weight:600;line-height:1.5;color:var(--accent);padding:0}
+.hero .eyebrow i{width:9px;height:9px;border-radius:50%;background:var(--accent);display:block;animation:hblink 1.6s ease-in-out infinite}
 @keyframes hblink{0%,100%{opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent)}50%{opacity:.35;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 0%,transparent)}}
 @media (prefers-reduced-motion:reduce){.hero .eyebrow i{animation:none}}
 .hero h1{font-family:var(--f-display);font-size:clamp(32px,5vw,60px);line-height:1.12;letter-spacing:-.035em;word-break:keep-all;margin:0}
@@ -671,7 +671,7 @@ window.addEventListener("hashchange",function(){if(LB)lbClose()});
 function home(){
   var X=T();
   app.innerHTML=
-  '<section class="hero"><div class="hl"><span class="eyebrow"><i></i>Senior Product Designer · 13 years</span><h1>Product designer<br>for <em>complex</em> flows.</h1><div class="meta"><span class="tag">0→1 Product Building</span><span class="tag">Data-driven Conversion</span><span class="tag">Conversational AI UX</span><span class="tag">Design Systems</span></div></div><div class="hv" aria-hidden="true">'+hvCols()+'</div></section>'+
+  '<section class="hero"><div class="hl"><span class="eyebrow">Senior Product Designer · 13 years</span><h1>Product designer<br>for <em>complex</em> flows.</h1><div class="meta"><span class="tag">0→1 Product Building</span><span class="tag">Data-driven Conversion</span><span class="tag">Conversational AI UX</span><span class="tag">Design Systems</span></div></div><div class="hv" aria-hidden="true">'+hvCols()+'</div></section>'+
   '<div class="tools" role="group" aria-label="'+X.fa+'">'+FILTERS.map(function(f){return '<button class="f" type="button" data-f="'+f[0]+'" data-l="'+f[1]+'" aria-pressed="'+(f[0]===filter)+'">'+f[1]+'</button>'}).join("")+'</div>'+
   '<section class="grid" id="grid" aria-label="'+X.pa+'">'+grid()+'</section>'+owSection()+
   '<section class="about-tz" id="atz"><h3 class="sec-lb">About</h3><h2>'+X.ah+'</h2><p>'+X.ap.split("<br>")[0]+'</p><a class="cgo" href="#about" data-nav="about">'+X.abg+' →</a></section>'+
